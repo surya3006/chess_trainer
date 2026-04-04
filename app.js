@@ -50,12 +50,16 @@ const state = {
   legalTargets: [],
   hintMove: null,
   engine: null,
+  engineBootPromise: null,
   engineReady: false,
   engineBusy: false,
   currentSearch: null,
   hintText: "Your engine coach will suggest a move and evaluation here.",
   engineError: "",
 };
+
+const stockfishCdn =
+  "https://cdnjs.cloudflare.com/ajax/libs/stockfish.js/10.0.2/stockfish.js";
 
 function squareColor(square) {
   const fileIndex = files.indexOf(square[0]);
@@ -191,13 +195,8 @@ function setCoachMessage(message) {
   hintOutput.textContent = message;
 }
 
-function ensureEngine() {
-  if (state.engine) {
-    return;
-  }
-
-  state.engine = new Worker("vendor/stockfish.js");
-  state.engine.onmessage = (event) => {
+function attachEngineHandlers(worker) {
+  worker.onmessage = (event) => {
     const line = typeof event.data === "string" ? event.data : "";
     if (!line) {
       return;
@@ -231,15 +230,44 @@ function ensureEngine() {
     render();
   };
 
-  state.engine.onerror = () => {
+  worker.onerror = () => {
     state.engineError = "Stockfish could not start in this browser.";
     state.engineBusy = false;
     updateEngineIndicator();
     render();
   };
+}
 
-  state.engine.postMessage("uci");
-  state.engine.postMessage("isready");
+function ensureEngine() {
+  if (state.engine) {
+    return Promise.resolve(state.engine);
+  }
+
+  if (state.engineBootPromise) {
+    return state.engineBootPromise;
+  }
+
+  state.engineBootPromise = fetch(stockfishCdn)
+    .then((response) => response.text())
+    .then((code) => {
+      const workerUrl = URL.createObjectURL(
+        new Blob([code], { type: "text/javascript" })
+      );
+      state.engine = new Worker(workerUrl);
+      attachEngineHandlers(state.engine);
+      state.engine.postMessage("uci");
+      state.engine.postMessage("isready");
+      state.engineBootPromise = null;
+      return state.engine;
+    })
+    .catch(() => {
+      state.engineError = "Stockfish could not start in this browser.";
+      state.engineBootPromise = null;
+      updateEngineIndicator();
+      render();
+    });
+
+  return state.engineBootPromise;
 }
 
 function restartEngine() {
@@ -248,15 +276,16 @@ function restartEngine() {
   }
 
   state.engine = null;
+  state.engineBootPromise = null;
   state.engineReady = false;
   state.engineBusy = false;
   state.currentSearch = null;
   state.engineError = "";
-  ensureEngine();
+  return ensureEngine();
 }
 
-function runEngineSearch(config) {
-  ensureEngine();
+async function runEngineSearch(config) {
+  await ensureEngine();
 
   if (state.engineError) {
     return Promise.resolve({ bestMove: "(none)", score: null, pv: [] });
@@ -522,13 +551,14 @@ function startNewGame() {
   state.boardPerspective = sideSelect.value;
   resetSelections();
   state.hintMove = null;
-  restartEngine();
   setCoachMessage("Fresh board loaded. Build a position, then ask for a hint.");
-  render();
+  restartEngine().finally(() => {
+    render();
 
-  if (state.playerColor === "b") {
-    maybeTriggerEngineMove();
-  }
+    if (state.playerColor === "b") {
+      maybeTriggerEngineMove();
+    }
+  });
 }
 
 function handleSquarePress(square) {
@@ -605,6 +635,5 @@ if ("serviceWorker" in navigator) {
   });
 }
 
-ensureEngine();
 render();
 startNewGame();

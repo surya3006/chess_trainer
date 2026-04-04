@@ -6,8 +6,6 @@ const ASSETS = [
   "./app.js",
   "./manifest.webmanifest",
   "./icon.svg",
-  "./vendor/chess.js",
-  "./vendor/stockfish.js",
 ];
 
 self.addEventListener("install", (event) => {

@@ -1,7 +1,7 @@
 # Chess Trainer
 
 A mobile-friendly chess trainer built for the browser. It uses `chess.js` for legal move
-validation and a local Stockfish worker for engine play and hints.
+validation and loads Stockfish in the browser for engine play and hints.
 
 ## Features
 
@@ -21,5 +21,4 @@ Then open `http://localhost:8000`.
 
 ## Publish
 
-This project is static and works well with GitHub Pages. Keep the bundled `vendor/`
-files in the repo so the engine still works when hosted online.
+This project is static and works well with GitHub Pages.
