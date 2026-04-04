@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Chess Trainer icon">
+  <rect width="256" height="256" rx="56" fill="#101d2d"/>
+  <rect x="28" y="28" width="200" height="200" rx="40" fill="#efe3c7"/>
+  <path fill="#1b2235" d="M100 72c15-15 43-13 56 4 7 10 8 23 3 34l17 18-12 15 10 58H85l10-45c-16-13-22-35-14-54 4-10 11-18 19-24Zm11 19c-8 7-10 20-5 29l5 8-12 10-4 14h55l-4-19 16-11-10-10 4-7c4-8 3-18-2-26-8-10-25-12-35-4Z"/>
+  <path fill="#f1b24a" d="M81 182h94v16H81z"/>
+  <circle cx="143" cy="84" r="9" fill="#f1b24a"/>
+</svg>

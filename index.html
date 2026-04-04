@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101d2d" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Chess Trainer</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero-panel">
+        <div class="headline-row">
+          <div>
+            <p class="eyebrow">Pocket sparring partner</p>
+            <h1>Chess Trainer</h1>
+            <p class="subtitle">
+              Train against a Stockfish-powered engine, adjust difficulty, and ask for
+              stronger hints when you want coaching.
+            </p>
+          </div>
+          <div class="pulse-chip" id="engine-indicator">Engine booting</div>
+        </div>
+
+        <section class="control-grid" aria-label="Game controls">
+          <label class="field">
+            <span class="field-label">Play as</span>
+            <select id="side-select">
+              <option value="w">White</option>
+              <option value="b">Black</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span class="field-label">Engine level</span>
+            <select id="level-select">
+              <option value="beginner">Beginner</option>
+              <option value="casual">Casual</option>
+              <option value="club" selected>Club</option>
+              <option value="advanced">Advanced</option>
+              <option value="expert">Expert</option>
+              <option value="master">Master</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="status-strip">
+          <article class="status-card">
+            <p class="card-label">Turn</p>
+            <p class="card-value" id="turn-label">White to move</p>
+          </article>
+          <article class="status-card">
+            <p class="card-label">Status</p>
+            <p class="card-value" id="status-label">Setting up board</p>
+          </article>
+          <article class="status-card">
+            <p class="card-label">Coach</p>
+            <p class="card-value" id="coach-label">Hint ready after first move</p>
+          </article>
+        </section>
+
+        <section class="play-area">
+          <div class="board-frame">
+            <div class="board-header">
+              <div>
+                <p class="card-label">Board</p>
+                <p class="mini-copy" id="board-meta">Tap a piece, then tap a target square.</p>
+              </div>
+              <button class="small-button" id="flip-board" type="button">Flip</button>
+            </div>
+            <div class="board" id="board" aria-label="Chess board"></div>
+          </div>
+
+          <aside class="side-panel">
+            <div class="action-cluster">
+              <button class="action-button" id="new-game" type="button">New Game</button>
+              <button class="action-button ghost" id="undo-move" type="button">
+                Undo
+              </button>
+              <button class="action-button ghost" id="hint-button" type="button">
+                Get Hint
+              </button>
+            </div>
+
+            <section class="insight-card">
+              <p class="card-label">Coach line</p>
+              <p class="insight-text" id="hint-output">
+                Your engine coach will suggest a move and evaluation here.
+              </p>
+            </section>
+
+            <section class="insight-card">
+              <div class="move-header">
+                <p class="card-label">Move list</p>
+                <p class="mini-copy" id="opening-label">Opening still forming</p>
+              </div>
+              <ol class="move-list" id="move-list" aria-label="Move history"></ol>
+            </section>
+          </aside>
+        </section>
+      </section>
+    </main>
+
+    <script src="vendor/chess.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
