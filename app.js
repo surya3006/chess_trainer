@@ -196,10 +196,7 @@ function ensureEngine() {
     return;
   }
 
-  const workerPath =
-    typeof WebAssembly === "object" ? "vendor/stockfish.wasm.js" : "vendor/stockfish.js";
-
-  state.engine = new Worker(workerPath);
+  state.engine = new Worker("vendor/stockfish.js");
   state.engine.onmessage = (event) => {
     const line = typeof event.data === "string" ? event.data : "";
     if (!line) {

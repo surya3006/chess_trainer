@@ -8,8 +8,6 @@ const ASSETS = [
   "./icon.svg",
   "./vendor/chess.js",
   "./vendor/stockfish.js",
-  "./vendor/stockfish.wasm.js",
-  "./vendor/stockfish.wasm",
 ];
 
 self.addEventListener("install", (event) => {
