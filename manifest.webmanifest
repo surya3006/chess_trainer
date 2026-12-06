@@ -3,8 +3,8 @@
   "short_name": "ChessTrain",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#101d2d",
-  "theme_color": "#101d2d",
+  "background_color": "#214230",
+  "theme_color": "#214230",
   "description": "Train against a strong chess engine with adjustable levels and hints.",
   "icons": [
     {

@@ -1,4 +1,4 @@
-const CACHE_NAME = "chess-trainer-v1";
+const CACHE_NAME = "chess-trainer-v2";
 const ASSETS = [
   "./",
   "./index.html",

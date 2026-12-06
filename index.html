@@ -6,7 +6,7 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#101d2d" />
+    <meta name="theme-color" content="#214230" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <title>Chess Trainer</title>
@@ -35,6 +35,14 @@
             <select id="side-select">
               <option value="w">White</option>
               <option value="b">Black</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span class="field-label">Training mode</span>
+            <select id="mode-select">
+              <option value="engine">Play vs engine</option>
+              <option value="analysis" selected>Analyze both sides</option>
             </select>
           </label>
 
@@ -76,6 +84,11 @@
               <button class="small-button" id="flip-board" type="button">Flip</button>
             </div>
             <div class="board" id="board" aria-label="Chess board"></div>
+            <div class="evaluation-wrap" aria-label="Position evaluation">
+              <div class="evaluation-bar" id="evaluation-bar"><span id="evaluation-fill"></span></div>
+              <div class="evaluation-score" id="evaluation-score">+0.0</div>
+              <div class="evaluation-copy" id="evaluation-copy">Engine evaluation</div>
+            </div>
           </div>
 
           <aside class="side-panel">
@@ -94,6 +107,15 @@
               <p class="insight-text" id="hint-output">
                 Your engine coach will suggest a move and evaluation here.
               </p>
+            </section>
+
+            <section class="insight-card engine-line-card">
+              <div class="move-header">
+                <p class="card-label">Best move</p>
+                <span class="live-dot">LIVE</span>
+              </div>
+              <p class="best-move" id="best-move">Waiting for a position</p>
+              <p class="mini-copy" id="principal-line">The engine will keep this line updated.</p>
             </section>
 
             <section class="insight-card">
